@@ -12,7 +12,7 @@
 - `.env.example` — шаблон переменных
 - `enc/.gitkeep` — папка для PSK-файла
 - `.gitignore` — исключает секреты (`.env`, `enc/*.psk`)
-- `githooks/commit-msg` — опционально убирает трейлер `Co-authored-by: Cursor <cursoragent@cursor.com>` из сообщения коммита (см. раздел Git ниже)
+- `githooks/commit-msg` — опционально убирает из сообщения коммита лишние строки `Co-authored-by`, которые иногда добавляют инструменты разработки (см. раздел Git ниже)
 
 ## 0) Зависимости (Linux)
 
@@ -128,9 +128,9 @@ docker compose logs -f zabbix-proxy
 
 Ожидаемый признак успешного старта: `proxy #0 started`.
 
-## Git: без трейлера Co-authored-by Cursor
+## Git: хук для текста коммита
 
-IDE Cursor может дописывать в конец коммита строку `Co-authored-by: Cursor <cursoragent@cursor.com>`. Чтобы она не попадала в историю, включите хук (один раз после `git clone` тоже):
+Некоторые редакторы или плагины могут автоматически дописывать в конец сообщения коммита строки `Co-authored-by: ...`. Хук удаляет типовой такой трейлер, чтобы он не попадал в историю. Включите его один раз (после `git clone` — снова в каталоге репозитория):
 
 ```bash
 git config core.hooksPath githooks
