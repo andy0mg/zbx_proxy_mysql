@@ -1,0 +1,12 @@
+#!/bin/sh
+# Удаляет автоматически добавляемый Cursor трейлер из текста коммита.
+msgfile="$1"
+[ -n "$msgfile" ] && [ -f "$msgfile" ] || exit 0
+tmp="${msgfile}.strip.$$"
+awk '
+  {
+    line = tolower($0)
+    if (line ~ /^co-authored-by:[ \t]*cursor[ \t]*<cursoragent@cursor\.com>[ \t]*$/) next
+    print
+  }
+' "$msgfile" > "$tmp" && mv "$tmp" "$msgfile"
